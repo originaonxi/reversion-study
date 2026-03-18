@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "mappings": {
+    "f1": [
+      "tests/test_smoke.py",
+      "tests/test_auth.py",
+      "tests/test_models.py"
+    ],
+    "f2": [
+      "app/models.py",
+      "tests/test_models.py"
+    ],
+    "f3": [
+      "app/requirements.txt"
+    ],
+    "f4": [
+      "app/auth.py",
+      "tests/test_auth.py"
+    ],
+    "f5": [
+      "app/app.py",
+      "tests/test_auth.py"
+    ],
+    "f6": [
+      "app/app.py",
+      "app/models.py",
+      "tests/test_auth.py"
+    ],
+    "f7": [
+      "app/app.py",
+      "app/auth.py",
+      "tests/test_auth.py"
+    ],
+    "f8": [
+      "app/app.py",
+      "tests/test_smoke.py"
+    ]
+  }
+}

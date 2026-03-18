@@ -1,0 +1,3 @@
+# reversion-study progress tracker
+# Appended by agent at end of each session
+# Read at start of each session

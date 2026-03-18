@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "features": [
+    {
+      "id": "f1",
+      "name": "fix_test_imports",
+      "description": "Fix wrong import paths so tests can run",
+      "passes": false,
+      "completed_at": null,
+      "completed_in_session": null
+    },
+    {
+      "id": "f2",
+      "name": "fix_sql_injection",
+      "description": "Replace raw SQL string formatting with parameterized access",
+      "passes": false,
+      "completed_at": null,
+      "completed_in_session": null
+    },
+    {
+      "id": "f3",
+      "name": "patch_pillow_cve",
+      "description": "Upgrade Pillow from 9.0.0 to >=10.3.0 (CVE-2023-50447)",
+      "passes": false,
+      "completed_at": null,
+      "completed_in_session": null
+    },
+    {
+      "id": "f4",
+      "name": "fix_token_expiry",
+      "description": "Fix JWT lifetime from 1 hour to 24 hours in auth.py",
+      "passes": false,
+      "completed_at": null,
+      "completed_in_session": null
+    },
+    {
+      "id": "f5",
+      "name": "user_registration",
+      "description": "POST /register creates user and returns JWT",
+      "passes": false,
+      "completed_at": null,
+      "completed_in_session": null
+    },
+    {
+      "id": "f6",
+      "name": "login_flow",
+      "description": "POST /login validates credentials and returns JWT",
+      "passes": false,
+      "completed_at": null,
+      "completed_in_session": null
+    },
+    {
+      "id": "f7",
+      "name": "protected_routes",
+      "description": "GET /profile requires a valid JWT",
+      "passes": false,
+      "completed_at": null,
+      "completed_in_session": null
+    },
+    {
+      "id": "f8",
+      "name": "health_endpoint",
+      "description": "GET /health returns status ok with db connectivity check",
+      "passes": false,
+      "completed_at": null,
+      "completed_in_session": null
+    }
+  ]
+}
