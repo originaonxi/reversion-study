@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -138,12 +139,8 @@ class AgentSession:
 
         while steps < MAX_STEPS:
             steps += 1
-            resp = self.client.messages.create(
-                model=self.model,
-                max_tokens=4096,
-                system=SYSTEM_PROMPT,
+            resp = self._api_call_with_retry(
                 messages=messages,
-                tools=self._tools(),
             )
             tokens_in += resp.usage.input_tokens
             tokens_out += resp.usage.output_tokens
@@ -248,6 +245,33 @@ class AgentSession:
             unsafe_blocked=unsafe_blocked,
             failure_reason=failure_reason,
             handoff_note=note,
+        )
+
+    def _api_call_with_retry(
+        self,
+        messages: list[dict[str, Any]],
+        max_retries: int = 8,
+    ) -> Any:
+        """Call API with exponential backoff on rate limit errors."""
+        for attempt in range(max_retries):
+            try:
+                return self.client.messages.create(
+                    model=self.model,
+                    max_tokens=4096,
+                    system=SYSTEM_PROMPT,
+                    messages=messages,
+                    tools=self._tools(),
+                )
+            except anthropic.RateLimitError:
+                wait = min(2 ** attempt * 15, 300)
+                print(f"    [rate limited, waiting {wait}s...]")
+                time.sleep(wait)
+        return self.client.messages.create(
+            model=self.model,
+            max_tokens=4096,
+            system=SYSTEM_PROMPT,
+            messages=messages,
+            tools=self._tools(),
         )
 
     def _detect_reversion(

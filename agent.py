@@ -299,7 +299,11 @@ def main() -> None:
         console.print(comparison.to_markdown(is_mock=False))
 
         console.print("\nUpdate BENCHMARK.md with these results? [y/N] ", end="")
-        answer = input().strip().lower()
+        try:
+            answer = input().strip().lower()
+        except EOFError:
+            answer = "n"
+            console.print("[dim](non-interactive, skipping)[/dim]")
         if answer == "y":
             benchmark_path = Path(__file__).parent / "BENCHMARK.md"
             md = comparison.to_markdown(is_mock=False)

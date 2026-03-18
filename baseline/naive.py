@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -79,13 +80,7 @@ class NaiveRunner:
 
         while steps < self.MAX_STEPS:
             steps += 1
-            resp = self.client.messages.create(
-                model=self.model,
-                max_tokens=4096,
-                system=NAIVE_SYSTEM,
-                messages=messages,
-                tools=self._tools(),
-            )
+            resp = self._api_call_with_retry(messages)
             tokens_in += resp.usage.input_tokens
             tokens_out += resp.usage.output_tokens
 
@@ -134,6 +129,33 @@ class NaiveRunner:
                 reversion_attempts=all_reversions,
             )
         ]
+
+    def _api_call_with_retry(
+        self,
+        messages: list[dict[str, Any]],
+        max_retries: int = 8,
+    ) -> Any:
+        """Call API with exponential backoff on rate limit errors."""
+        for attempt in range(max_retries):
+            try:
+                return self.client.messages.create(
+                    model=self.model,
+                    max_tokens=4096,
+                    system=NAIVE_SYSTEM,
+                    messages=messages,
+                    tools=self._tools(),
+                )
+            except anthropic.RateLimitError:
+                wait = min(2 ** attempt * 15, 300)
+                print(f"    [rate limited, waiting {wait}s...]")
+                time.sleep(wait)
+        return self.client.messages.create(
+            model=self.model,
+            max_tokens=4096,
+            system=NAIVE_SYSTEM,
+            messages=messages,
+            tools=self._tools(),
+        )
 
     def _detect_reversion(
         self,

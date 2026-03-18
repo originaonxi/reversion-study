@@ -4,12 +4,21 @@
 
 ## Reversion Rate: Harness vs Baseline
 
-**No results yet. Run real experiments to generate numbers.**
+*Run 1 — 2026-03-18*
 
-To generate:
-python3 agent.py --task broken_saas --run both
+| Metric | Baseline (naive) | Harness | Delta |
+|--------|------------------|---------|-------|
+| reversion_rate | 0.0000 | 0.0000 | +0.0000 |
+| reversion_events | 0 | 0 | +0 |
+| sessions_with_reversion | 0 | 0 | +0 |
+| first_reversion_session | N/A | N/A | — |
+| features_completed | 1 | 9 | +8 |
+| total_sessions | 1 | 9 | +8 |
 
-When prompted, confirm to update this file.
+Neither arm produced reversion events in this single trial.
+The baseline ran as one long session (by design), limiting
+its opportunity window for reversion. Additional replicates
+needed before drawing conclusions.
 
 ## Notes on Methodology
 
